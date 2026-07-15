@@ -1,0 +1,6 @@
+# Root-level ignores (for job-workbench monorepo)
+handover-memory-bank-*.md
+.DS_Store
+*.log
+
+# app/ subdir has its own .gitignore covering node_modules, .env, .next, *.db

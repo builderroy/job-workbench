@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>求职工作台 · 产品包总览</title>
+<style>
+  :root{
+    --bg:#F7F9FC; --card:#FFFFFF; --text:#1C2024; --sub:#5B6470; --hint:#8A93A0;
+    --accent:#2D6AE8; --accent-soft:#E6F1FB; --line:#E3E8EF;
+    --green:#15803D; --green-soft:#EAF3DE; --amber:#B45309; --amber-soft:#FAEEDA; --red:#A32D2D; --red-soft:#FCEBEB;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:32px 24px 56px}
+  header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px}
+  .title{font-size:26px;font-weight:700;letter-spacing:.5px}
+  .tagline{color:var(--sub);margin-top:6px;font-size:14px}
+  .badge{display:inline-block;margin-top:14px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px}
+  h2{font-size:16px;font-weight:600;margin:30px 0 14px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:4px;height:16px;background:var(--accent);border-radius:2px;display:inline-block}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,box-shadow .15s}
+  .card:hover{border-color:var(--accent);box-shadow:0 4px 16px rgba(45,106,232,.08)}
+  .card h3{font-size:15px;font-weight:600}
+  .card p{font-size:12.5px;color:var(--sub);flex:1}
+  .card .meta{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+  .pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px}
+  .pill.done{background:var(--green-soft);color:var(--green)}
+  .pill.part{background:var(--amber-soft);color:var(--amber)}
+  .pill.todo{background:var(--red-soft);color:var(--red)}
+  a.link{font-size:12.5px;color:var(--accent);text-decoration:none;font-weight:600}
+  a.link:hover{text-decoration:underline}
+  .ext{background:linear-gradient(0deg,transparent,transparent)}
+  .status-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .chip{font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+  .chip b{color:var(--accent)}
+  .next{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius);padding:16px 18px;font-size:13px;color:var(--sub)}
+  .next b{color:var(--text)}
+  footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--hint);text-align:center}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title">求职工作台 · 产品包总览</div>
+    <div class="tagline">AI-native 画布优先的求职者工作台 — 像 Figma 编辑简历，像 Cursor 让 AI 直接改，过得了 ATS、对得准 JD。</div>
+    <span class="badge">当前阶段：设计验证完成 · 待技术实现</span>
+  </header>
+
+  <h2>产品文档（单一事实来源）</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>求职工作台 · 产品定义书</h3>
+      <p>合并 PRD / 产品定义补遗 / 竞争分析 / 技术架构 spec 为一份：概述定位 · 用户画像 · 核心假设 · 竞争 · 商业模式与指标 · 功能需求 · 信息架构 · 技术架构与 AI 集成 · 设计系统 · 路线图。含 ATS 篇幅阶段感知修正与行业模板 pageTarget。</p>
+      <div class="meta"><span class="pill done">已具备</span><a class="link" href="求职工作台_产品定义书.html">打开文档 →</a></div>
+    </div>
+  </div>
+
+  <h2>原型与设计</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>三栏工作台原型（P0）</h3>
+      <p>左资产树 + 中画布 + 右 AI 副驾坞；选中模块内联 AI 优化、采纳/驳回/撤销。可点。</p>
+      <div class="meta"><span class="pill done">可交互</span><a class="link" href="job-workbench/index.html">打开原型 →</a></div>
+    </div>
+    <div class="card">
+      <h3>初版单文件原型</h3>
+      <p>Web 6 页 + 移动 5 屏，严格还原设计令牌。早期验证稿。</p>
+      <div class="meta"><span class="pill done">可交互</span><a class="link" href="resume-studio/index.html">打开原型 →</a></div>
+    </div>
+    <div class="card">
+      <h3>Ardot 高保真设计（云端）</h3>
+      <p>Web×6 / Mobile×5 / AI-native×3，存于腾讯 Ardot 云端，需账号访问（本地无副本）。</p>
+      <div class="meta"><span class="pill part">云端</span><a class="link" href="https://ardot.tencent.com/file/703600063534136" target="_blank" rel="noopener">打开设计 ↗</a></div>
+    </div>
+    <div class="card">
+      <h3>架构计划文件</h3>
+      <p>三栏 IA、求职漏斗映射、P0–P4 分阶段、原型演进路径（plans/radiant-vortex-newton.md）。</p>
+      <div class="meta"><span class="pill done">已具备</span><a class="link" href="file:///C:/Users/admin/.workbuddy/plans/radiant-vortex-newton.md">打开计划 ↗</a></div>
+    </div>
+    <div class="card">
+      <h3>低保真线框</h3>
+      <p>三栏工作台结构基线 + 4 个核心交互流（AI 内联 Diff / 导出校验 / 手改拖序 / JD 雷达）+ 移动端单栏栈；灰阶、无视觉样式，仅对齐 IA 与流程。</p>
+      <div class="meta"><span class="pill done">已具备</span><a class="link" href="低保真线框.html">打开图 →</a></div>
+    </div>
+  </div>
+
+  <h2>可视化图（全屏）</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>端到端求职旅程漏斗</h3>
+      <p>从投递到面试的五关漏斗（每 100 份投递为基数）：ATS 解析入库 → 关键词初筛（−75% 致命卡点）→ HR 人工筛 → 面试邀请。逐关标注卡点与产品干预点，含行业基准。</p>
+      <div class="meta"><span class="pill done">已具备</span><a class="link" href="端到端旅程图.html">打开图 →</a></div>
+    </div>
+    <div class="card">
+      <h3>行业模板对照图</h3>
+      <p>互联网 / 金融 / 科研 / B端产品 四行业的模块顺序、pageTarget 页数、重点模块、量化风格、关键词池与 ATS 注意差异；对应设计系统里的行业模板与阶段感知篇幅规则（B端模板关键词池源自《决胜 B 端》术语体系）。</p>
+      <div class="meta"><span class="pill done">已具备</span><a class="link" href="行业模板对照图.html">打开图 →</a></div>
+    </div>
+    <div class="card">
+      <h3>功能结构图</h3>
+      <p>求职工作台能力总览：根节点下分画布工作台 / 资产树 / AI 协同坞 / 行业模板 / 商业与指标 五大分支，逐层展开已落地能力（手改·拖序·AI 优化·ATS 校验·导出校验用绿标「已落地」），对应三栏架构与定义书功能需求。</p>
+      <div class="meta"><span class="pill done">已具备</span><a class="link" href="功能结构图.html">打开图 →</a></div>
+    </div>
+  </div>
+
+  <h2>覆盖度与下一步</h2>
+  <div class="status-row">
+    <span class="chip"><b>已具备</b> 产品定义书(单一来源) · 高保真设计 · HTML 原型 · 旅程漏斗图 · 行业模板对照图 · 功能结构图 · 低保真线框</span>
+    <span class="chip"><b>部分</b> 策略定位 · 需求细节 · 交互设计 · MVP</span>
+    <span class="chip"><b>待补</b> 评估集真标注</span>
+  </div>
+  <div class="next" style="margin-top:14px">
+    <b>推荐下一步：</b> 产品定义书 + 原型 + 设计 + 可视化图已闭环，可进入技术实现评审。剩余非阻塞待办——① 独立低保真线框交付物；② 评估集真标注（研发/标注员执行）。另建议把 Ardot 高保真导一份离线副本（PNG/PDF）进本目录，避免依赖云端账号。历史版本见 `历史版本/` 子目录。
+  </div>
+
+  <footer>求职工作台产品包 · 生成于 2026-07-14 · 本地材料统一存放于「项目归档 / 简历工作室」</footer>
+</div>
+</body>
+</html>

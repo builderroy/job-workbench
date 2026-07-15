@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>求职工作台 · 功能结构图</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F9FC; --card:#FFFFFF; --t1:#1C2024; --t2:#5B6470; --t3:#8A93A0;
+  --accent:#2D6AE8; --accent-soft:#EAF1FD; --teal:#0E9D8A; --teal-soft:#E7F5F1;
+  --green:#15803D; --amber:#B45309; --border:#E5E9F0; --nav:#EEF1F6;
+  --r:12px; --font:'Noto Sans SC',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--t1);background:var(--bg);-webkit-font-smoothing:antialiased;padding:30px 28px 48px}
+.wrap{max-width:1320px;margin:0 auto}
+
+/* header */
+.head{text-align:center;margin-bottom:26px}
+.head h1{font-size:26px;font-weight:900;letter-spacing:.5px}
+.head p{margin-top:8px;color:var(--t2);font-size:14px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--t2)}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.legend .c-accent{background:var(--accent)} .legend .c-teal{background:var(--teal)} .legend .c-amber{background:var(--amber)} .legend .c-green{background:var(--green)}
+
+/* root */
+.root{display:flex;justify-content:center;margin-bottom:0}
+.root .pill{background:linear-gradient(135deg,#2D6AE8,#1E4FC0);color:#fff;font-size:18px;font-weight:700;padding:14px 34px;border-radius:999px;box-shadow:0 8px 22px rgba(45,106,232,.28)}
+.trunk{width:2px;height:26px;background:var(--border);margin:0 auto}
+
+/* branches */
+.branches{position:relative;display:flex;gap:16px;justify-content:center;padding-top:10px}
+.branches::before{content:'';position:absolute;top:0;left:8%;right:8%;height:2px;background:var(--border)}
+.branch{position:relative;flex:1 1 0;min-width:210px;max-width:255px;display:flex;flex-direction:column;align-items:center}
+.branch::before{content:'';position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:2px;height:10px;background:var(--border)}
+
+.cap{width:100%;background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:var(--r);padding:13px 14px;text-align:center}
+.cap .t{font-size:15px;font-weight:700}
+.cap .d{font-size:11.5px;color:var(--t3);margin-top:4px;line-height:1.45}
+.cap.teal{border-top-color:var(--teal)} .cap.amber{border-top-color:var(--amber)} .cap.green{border-top-color:var(--green)}
+
+.vline{width:2px;height:16px;background:var(--border)}
+.leaves{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.leaf{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.5;color:var(--t1)}
+.leaf b{font-weight:700;color:var(--accent)}
+.leaf .sub{display:block;color:var(--t3);font-size:11.5px;margin-top:3px;line-height:1.45}
+.leaf.teal b{color:var(--teal)}
+.leaf.amber b{color:var(--amber)}
+.leaf.green b{color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chips em{font-style:normal;font-size:11px;background:var(--nav);color:var(--t2);padding:3px 8px;border-radius:999px}
+
+.foot{text-align:center;color:var(--t3);font-size:12px;margin-top:30px;line-height:1.7}
+
+@media (max-width:1080px){
+  .branches{flex-wrap:wrap}
+  .branches::before{display:none}
+  .branch{flex:1 1 44%;max-width:none}
+  .branch::before{display:none}
+}
+@media (max-width:560px){
+  .branch{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <h1>求职工作台 · 功能结构图</h1>
+    <p>AI 原生简历产品 — 像 Figma 编辑、像 Cursor 让 AI 改；从投递到面试的全流程工作台</p>
+    <div class="legend">
+      <span><i class="c-accent"></i>核心能力</span>
+      <span><i class="c-teal"></i>行业模板</span>
+      <span><i class="c-amber"></i>阶段 / 量化</span>
+      <span><i class="c-green"></i>就绪 / 已落地</span>
+    </div>
+  </div>
+
+  <div class="root"><div class="pill">求职工作台 JobWorkbench</div></div>
+  <div class="trunk"></div>
+
+  <div class="branches">
+
+    <!-- 1. 画布工作台 -->
+    <div class="branch">
+      <div class="cap"><div class="t">画布工作台</div><div class="d">中心区 · 简历是空间产物，所见即所得</div></div>
+      <div class="vline"></div>
+      <div class="leaves">
+        <div class="leaf"><b>模块系统</b><span class="sub">8 核心 + 条件模块；全部可选 / 可增删 / 可自定义</span>
+          <div class="chips"><em>基本信息</em><em>专业摘要</em><em>工作经历</em><em>教育背景</em><em>技能特长</em><em>项目经验</em><em>资质证书</em><em>荣誉奖项</em></div>
+        </div>
+        <div class="leaf"><b>拖拽排序</b><span class="sub">模块头部 grip 手柄拖动重排，落点 Accent 描边指示</span></div>
+        <div class="leaf"><b>内容编辑</b><span class="sub">手动内联编辑（contenteditable）↔ AI 内联优化并行</span></div>
+        <div class="leaf"><b>AI 内联优化</b><span class="sub">量化润色 / 匹配 JD / 重写 → Diff 红绿 → 采纳 / 驳回 / 撤销</span></div>
+        <div class="leaf green"><b>ATS 实时校验</b><span class="sub">安全分 + 禁忌扫描，整体分常驻画布顶</span></div>
+        <div class="leaf green"><b>导出成品简历（PDF / Word）</b><span class="sub">可直接投递；单栏 ATS 安全版式 + 联系抬头；导出前篇幅 / 禁用项 / 量化三关校验</span></div>
+      </div>
+    </div>
+
+    <!-- 2. 资产树 -->
+    <div class="branch">
+      <div class="cap"><div class="t">资产树</div><div class="d">左侧栏 · 多版本与多机会的统一入口</div></div>
+      <div class="vline"></div>
+      <div class="leaves">
+        <div class="leaf"><b>简历画布</b><span class="sub">多版本切换：通用版 / 字节 / 腾讯…</span></div>
+        <div class="leaf"><b>职位收藏</b><span class="sub">JD 库，作为 AI 匹配与定制的输入</span></div>
+        <div class="leaf"><b>投递追踪</b><span class="sub">管道视图：待投 / 已投 / 面试 / offer / 拒（P3）</span></div>
+        <div class="leaf"><b>面试备战</b><span class="sub">模拟问答、录音回放、弱点标注（P3）</span></div>
+        <div class="leaf"><b>职业记忆</b><span class="sub">经历 / 技能 / 成就图谱，跨版本复用（P4）</span></div>
+      </div>
+    </div>
+
+    <!-- 3. AI 协同坞 -->
+    <div class="branch">
+      <div class="cap"><div class="t">AI 协同坞</div><div class="d">右侧栏 · 上下文感知的简历副驾</div></div>
+      <div class="vline"></div>
+      <div class="leaves">
+        <div class="leaf"><b>上下文对话</b><span class="sub">基于当前画布与 JD 上下文应答</span></div>
+        <div class="leaf"><b>JD 匹配雷达</b><span class="sub">关键词命中可视化，反推定制版（P0）</span></div>
+        <div class="leaf green"><b>AI 行动栈</b><span class="sub">记录每次改动，支持采纳 / 驳回 / 撤销回滚</span></div>
+      </div>
+    </div>
+
+    <!-- 4. 行业模板 -->
+    <div class="branch">
+      <div class="cap teal"><div class="t">行业模板</div><div class="d">设计系统 · 同结构、不同渲染参数</div></div>
+      <div class="vline"></div>
+      <div class="leaves">
+        <div class="leaf teal"><b>四行业模板</b><span class="sub">同一内存，不同 moduleOrder / 关键词池</span>
+          <div class="chips"><em>互联网</em><em>金融</em><em>科研</em><em>B端产品经理</em></div>
+        </div>
+        <div class="leaf amber"><b>阶段感知篇幅</b><span class="sub">pageTarget 1–2；资深管理 2 页、应届 1 页</span></div>
+        <div class="leaf"><b>模板不锁结构</b><span class="sub">仅调默认序 / 命名 / 量化提示 / JD 侧重</span></div>
+      </div>
+    </div>
+
+    <!-- 5. 商业与指标 -->
+    <div class="branch">
+      <div class="cap green"><div class="t">商业与指标</div><div class="d">定义书 · 增长与价值闭环</div></div>
+      <div class="vline"></div>
+      <div class="leaves">
+        <div class="leaf"><b>双档模式</b><span class="sub">免费版 / Pro 版，按能力与导出限额分层</span></div>
+        <div class="leaf green"><b>北极星指标</b><span class="sub">30 天面试邀请数 — 验证「材料→面试」转化</span></div>
+        <div class="leaf"><b>竞争空白</b><span class="sub">通用编辑器缺「按 JD 定制 + ATS 校验」闭环</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    结构依据：《求职工作台 · 产品定义书》§1–§11 与 job-workbench / resume-studio 原型（截至 2026-07-14）<br>
+    标记说明：<b style="color:var(--green)">已落地</b> = 原型已实装；未标 = 定义书规划（P2–P4 阶段）。
+  </div>
+
+</div>
+</body>
+</html>

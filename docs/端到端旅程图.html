@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>求职工作台 · 端到端求职旅程漏斗</title>
+<style>
+  :root{
+    --bg:#F7F9FC; --card:#FFFFFF; --text:#1C2024; --sub:#5B6470; --hint:#8A93A0;
+    --accent:#2D6AE8; --accent-hover:#1C5FD0; --accent-soft:#E6F1FB; --line:#E3E8EF;
+    --teal:#0E9D8A; --teal-soft:#E7F5F1;
+    --green:#15803D; --green-soft:#EAF3DE; --amber:#B45309; --amber-soft:#FAEEDA;
+    --red:#A32D2D; --red-soft:#FCEBEB;
+    --radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:32px 24px 56px}
+  header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+  .title{font-size:26px;font-weight:700;letter-spacing:.5px}
+  .tagline{color:var(--sub);margin-top:6px;font-size:14px}
+  .badge{display:inline-block;margin-top:14px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;margin-right:8px}
+  .badge.mono{font-family:"IBM Plex Mono",monospace}
+  h2{font-size:16px;font-weight:600;margin:30px 0 14px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:4px;height:16px;background:var(--accent);border-radius:2px;display:inline-block}
+
+  /* 漏斗 */
+  .funnel{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .stage{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:0;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+  .stage:hover{border-color:var(--accent);box-shadow:0 4px 16px rgba(45,106,232,.08)}
+  .stage-row{display:grid;grid-template-columns:220px 1fr 1.35fr;align-items:stretch}
+  .col-left{padding:16px 18px;display:flex;flex-direction:column;justify-content:center;gap:6px;border-right:1px solid var(--line)}
+  .stage-name{font-size:15px;font-weight:700}
+  .stage-idx{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--hint);letter-spacing:1px}
+  .bar-wrap{position:relative;background:#F0F4FA;display:flex;align-items:center}
+  .bar{height:100%;min-height:78px;display:flex;align-items:center;padding-left:16px;color:#fff;font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent-hover));position:relative}
+  .bar .num{font-family:"IBM Plex Mono",monospace;font-size:22px}
+  .bar .unit{font-size:11px;font-weight:500;opacity:.9;margin-left:6px}
+  .bar.warn{background:linear-gradient(90deg,#E0A93B,#B45309)}
+  .bar.crit{background:linear-gradient(90deg,#D46A6A,#A32D2D)}
+  .bar.ok{background:linear-gradient(90deg,#4F9C63,#15803D)}
+  .drop{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:11.5px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-weight:600;white-space:nowrap}
+  .drop.red{color:var(--red);border-color:var(--red-soft);background:var(--red-soft)}
+  .drop.amber{color:var(--amber);border-color:var(--amber-soft);background:var(--amber-soft)}
+  .col-right{padding:14px 18px;display:flex;flex-direction:column;gap:7px;justify-content:center;background:var(--accent-soft)}
+  .gate{font-size:12px;color:var(--sub)}
+  .gate b{color:var(--text)}
+  .fix{font-size:12.5px;color:var(--text);display:flex;align-items:flex-start;gap:7px;font-weight:500}
+  .fix .dot{flex:none;width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;margin-top:2px;font-weight:700}
+  .head-row{display:grid;grid-template-columns:220px 1fr 1.35fr;font-size:11px;color:var(--hint);font-weight:600;letter-spacing:.5px;padding:0 18px;margin-bottom:2px}
+  .head-row span:nth-child(2){padding-left:16px}
+  .head-row span:nth-child(3){padding-left:18px}
+
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:12px;color:var(--sub)}
+  .legend .k{display:flex;align-items:center;gap:6px}
+  .sw{width:22px;height:12px;border-radius:3px;display:inline-block}
+  .callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:var(--radius);padding:16px 18px;font-size:13px;color:var(--sub);margin-top:18px}
+  .callout b{color:var(--text)}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+  .metric{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .metric .v{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:700;color:var(--accent)}
+  .metric .l{font-size:12px;color:var(--sub);margin-top:4px}
+  footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--hint);text-align:center}
+  @media(max-width:820px){
+    .stage-row{grid-template-columns:1fr}
+    .col-left{border-right:none;border-bottom:1px solid var(--line)}
+    .head-row{display:none}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title">端到端求职旅程 · 从投递到面试的漏斗</div>
+    <div class="tagline">一份简历要闯过五道关口才能拿到面试邀请。每一关都有明确卡点，产品在对应环节介入——这就是「求职工作台」的价值锚点。</div>
+    <span class="badge">求职工作台 · 产品定义书配图</span>
+    <span class="badge mono">示意值 · 基于行业基准</span>
+  </header>
+
+  <h2>行业基准（漏斗背景）</h2>
+  <div class="metrics">
+    <div class="metric"><div class="v">97.8%</div><div class="l">财富 500 强使用 ATS</div></div>
+    <div class="metric"><div class="v">99.7%</div><div class="l">招聘者用关键词筛简历</div></div>
+    <div class="metric"><div class="v">&gt;75%</div><div class="l">简历被 ATS 初筛拒</div></div>
+    <div class="metric"><div class="v">10.6×</div><div class="l">含精确职衔 → 面试邀请</div></div>
+  </div>
+
+  <h2>五关漏斗（每 100 份投递为基数）</h2>
+  <div class="head-row">
+    <span>阶段</span><span>存活量 / 卡点</span><span>产品干预点</span>
+  </div>
+  <div class="funnel">
+
+    <div class="stage">
+      <div class="stage-row">
+        <div class="col-left"><div class="stage-idx">STAGE 01</div><div class="stage-name">简历投递</div></div>
+        <div class="bar-wrap"><div class="bar" style="width:100%"><span class="num">100</span><span class="unit">份</span></div></div>
+        <div class="col-right">
+          <div class="gate"><b>卡点：</b>盲投同一份、未按岗位定制，命中率低。</div>
+          <div class="fix"><span class="dot">✓</span>多版本按 JD 一键定制版，先建议 + 用户确认，投得准。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-row">
+        <div class="col-left"><div class="stage-idx">STAGE 02</div><div class="stage-name">ATS 解析入库</div></div>
+        <div class="bar-wrap"><div class="bar" style="width:92%"><span class="num">92</span><span class="unit">份</span></div><span class="drop amber">−8% 格式解析失败</span></div>
+        <div class="col-right">
+          <div class="gate"><b>卡点：</b>多栏 / 图形 / 文本框 / 异常 PDF 被解析器读乱、丢字段。</div>
+          <div class="fix"><span class="dot">✓</span>画布输出单栏 ATS 安全格式 + 标准标题，机器可正确读取。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-row">
+        <div class="col-left"><div class="stage-idx">STAGE 03</div><div class="stage-name">ATS 关键词初筛</div></div>
+        <div class="bar-wrap"><div class="bar crit" style="width:23%"><span class="num">23</span><span class="unit">份</span></div><span class="drop red">−75% 关键词/职衔硬筛</span></div>
+        <div class="col-right">
+          <div class="gate"><b>卡点：</b>最致命一关——关键词覆盖不足、职衔不匹配被硬性过滤。</div>
+          <div class="fix"><span class="dot">✓</span>JD 匹配雷达 + 关键词自然嵌入 + 精确职衔对齐（面试邀请 10.6×）。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-row">
+        <div class="col-left"><div class="stage-idx">STAGE 04</div><div class="stage-name">HR 人工筛选</div></div>
+        <div class="bar-wrap"><div class="bar warn" style="width:12%"><span class="num">12</span><span class="unit">份</span></div><span class="drop amber">−48% 6 秒扫描淘汰</span></div>
+        <div class="col-right">
+          <div class="gate"><b>卡点：</b>HR 平均 6 秒扫读——量化不足、相关性弱、重点不突出被略过。</div>
+          <div class="fix"><span class="dot">✓</span>内联 AI 量化润色（STAR + 数字）+ 相关经历前置排序。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-row">
+        <div class="col-left"><div class="stage-idx">STAGE 05</div><div class="stage-name">面试邀请</div></div>
+        <div class="bar-wrap"><div class="bar ok" style="width:6%"><span class="num">6</span><span class="unit">份</span></div><span class="drop">进入面试环节</span></div>
+        <div class="col-right">
+          <div class="gate"><b>卡点：</b>拿到邀请后准备不足、简历与面试叙事脱节。</div>
+          <div class="fix"><span class="dot">✓</span>面试备战（P4）与简历同源于职业记忆，问答对齐经历。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="legend">
+    <div class="k"><span class="sw" style="background:linear-gradient(90deg,#2D6AE8,#1C5FD0)"></span>正常通过</div>
+    <div class="k"><span class="sw" style="background:linear-gradient(90deg,#E0A93B,#B45309)"></span>中度流失</div>
+    <div class="k"><span class="sw" style="background:linear-gradient(90deg,#D46A6A,#A32D2D)"></span>致命卡点（ATS 初筛）</div>
+    <div class="k"><span class="sw" style="background:linear-gradient(90deg,#4F9C63,#15803D)"></span>目标达成</div>
+  </div>
+
+  <div class="callout">
+    <b>产品洞察：</b>75% 的流失集中在 <b>STAGE 03（ATS 关键词初筛）</b>——这是投入产出比最高的干预点，也是「JD 匹配雷达 + 内联关键词优化」作为 P0 能力的根本理由。产品把用户从「盲投→被机器拒」的黑箱里拽出来，让每一关都可量化、可优化、可控。数值为示意，基于公开行业基准，非精确统计。
+  </div>
+
+  <footer>求职工作台产品包 · 端到端旅程图 · 生成于 2026-07-14 · 本地材料统一存放于「项目归档 / 简历工作室」</footer>
+</div>
+</body>
+</html>

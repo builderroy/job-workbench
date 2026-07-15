@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>求职工作台 · 行业模板对照</title>
+<style>
+  :root{
+    --bg:#F7F9FC; --card:#FFFFFF; --text:#1C2024; --sub:#5B6470; --hint:#8A93A0;
+    --accent:#2D6AE8; --accent-hover:#1C5FD0; --accent-soft:#E6F1FB; --line:#E3E8EF;
+    --teal:#0E9D8A; --teal-soft:#E7F5F1;
+    --green:#15803D; --green-soft:#EAF3DE; --amber:#B45309; --amber-soft:#FAEEDA;
+    --red:#A32D2D; --red-soft:#FCEBEB;
+    --radius:12px;
+    /* 行业主题色 */
+    --tech:#2D6AE8; --tech-soft:#E6F1FB;
+    --fin:#15803D; --fin-soft:#EAF3DE;
+    --sci:#475569; --sci-soft:#EEF1F6;
+    --bend:#0D9488; --bend-soft:#DDF3EF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 24px 56px}
+  header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+  .title{font-size:26px;font-weight:700;letter-spacing:.5px}
+  .tagline{color:var(--sub);margin-top:6px;font-size:14px}
+  .badge{display:inline-block;margin-top:14px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px}
+  h2{font-size:16px;font-weight:600;margin:30px 0 14px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:4px;height:16px;background:var(--accent);border-radius:2px;display:inline-block}
+
+  /* 四列卡片头 */
+  .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .colhead{border-radius:var(--radius);padding:16px 16px;color:#fff}
+  .colhead.tech{background:linear-gradient(135deg,#2D6AE8,#1C5FD0)}
+  .colhead.fin{background:linear-gradient(135deg,#2E9E5B,#15803D)}
+  .colhead.sci{background:linear-gradient(135deg,#64748B,#475569)}
+  .colhead.bend{background:linear-gradient(135deg,#12A693,#0D9488)}
+  .colhead .n{font-size:16px;font-weight:700}
+  .colhead .d{font-size:11.5px;opacity:.92;margin-top:4px}
+  .colhead .pg{display:inline-block;margin-top:10px;background:rgba(255,255,255,.22);font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+
+  /* 模块顺序栈 */
+  .stackrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .stack{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px;display:flex;flex-direction:column;gap:7px}
+  .mod{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:500;padding:7px 10px;border-radius:8px;background:#F4F7FB;border:1px solid var(--line)}
+  .mod .ord{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--hint);width:16px;flex:none}
+  .mod.key{font-weight:700}
+  .stack.tech .mod.key{background:var(--tech-soft);border-color:#BFD9F7;color:var(--tech)}
+  .stack.fin .mod.key{background:var(--fin-soft);border-color:#BFE0C6;color:var(--fin)}
+  .stack.sci .mod.key{background:var(--sci-soft);border-color:#D7DCE5;color:var(--sci)}
+  .stack.bend .mod.key{background:var(--bend-soft);border-color:#BFE3DC;color:var(--bend)}
+  .stack .cap{font-size:10.5px;color:var(--hint);text-align:center;margin-top:2px}
+
+  /* 对照表 */
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:6px;font-size:12.5px}
+  thead th{background:#F0F4FA;text-align:left;padding:12px 14px;font-weight:700;font-size:12px;color:var(--sub);border-bottom:1px solid var(--line)}
+  thead th.tech{color:var(--tech)} thead th.fin{color:var(--fin)} thead th.sci{color:var(--sci)} thead th.bend{color:var(--bend)}
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text)}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#FAFCFF}
+  td.dim{font-weight:700;color:var(--sub);width:108px;background:#FBFCFE}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:600;margin:2px 4px 2px 0}
+  .tag.tech{background:var(--tech-soft);color:var(--tech)}
+  .tag.fin{background:var(--fin-soft);color:var(--fin)}
+  .tag.sci{background:var(--sci-soft);color:var(--sci)}
+  .tag.bend{background:var(--bend-soft);color:var(--bend)}
+
+  .callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:var(--radius);padding:16px 18px;font-size:13px;color:var(--sub);margin-top:18px}
+  .callout b{color:var(--text)}
+  code{font-family:"IBM Plex Mono",monospace;font-size:12px;background:#F0F4FA;padding:1px 6px;border-radius:5px;color:var(--accent)}
+  footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--hint);text-align:center}
+  @media(max-width:900px){
+    .cols,.stackrow{grid-template-columns:1fr}
+    table{display:block;overflow-x:auto;white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title">行业模板对照 · 互联网 / 金融 / 科研 / B端产品</div>
+    <div class="tagline">同一份职业记忆，不同行业需要不同的「渲染视角」——模块顺序、页数目标、重点与语气都不一样。这是设计系统里 <code>Template.pageTarget</code> 与预置行业模板的依据。</div>
+    <span class="badge">求职工作台 · 产品定义书配图</span>
+  </header>
+
+  <h2>四大行业定位</h2>
+  <div class="cols">
+    <div class="colhead tech">
+      <div class="n">互联网 / 科技</div>
+      <div class="d">结果导向 · 强量化 · 项目影响力</div>
+      <div class="pg">pageTarget: 1–2 页</div>
+    </div>
+    <div class="colhead fin">
+      <div class="n">金融</div>
+      <div class="d">稳健合规 · 资质证书 · 严谨可信</div>
+      <div class="pg">pageTarget: 1–2 页</div>
+    </div>
+    <div class="colhead sci">
+      <div class="n">科研 / 学术</div>
+      <div class="d">研究深度 · 学术产出 · 客观详实</div>
+      <div class="pg">pageTarget: 不限（CV）</div>
+    </div>
+    <div class="colhead bend">
+      <div class="n">B端 / 产品</div>
+      <div class="d">业务建模 · 价值链 · 资质持证</div>
+      <div class="pg">pageTarget: 1–2 页</div>
+    </div>
+  </div>
+
+  <h2>模块顺序对照（高亮 = 该行业的重点模块）</h2>
+  <div class="stackrow">
+    <div class="stack tech">
+      <div class="mod"><span class="ord">01</span>个人简介 Summary</div>
+      <div class="mod key"><span class="ord">02</span>技能栈 Skills</div>
+      <div class="mod key"><span class="ord">03</span>项目经验 Projects</div>
+      <div class="mod"><span class="ord">04</span>工作经历 Experience</div>
+      <div class="mod"><span class="ord">05</span>教育背景 Education</div>
+      <div class="cap">项目与技能前置，用数字说话</div>
+    </div>
+    <div class="stack fin">
+      <div class="mod"><span class="ord">01</span>个人简介 Summary</div>
+      <div class="mod key"><span class="ord">02</span>工作经历 Experience</div>
+      <div class="mod key"><span class="ord">03</span>资质证书 Certifications</div>
+      <div class="mod"><span class="ord">04</span>教育背景 Education</div>
+      <div class="mod"><span class="ord">05</span>技能 Skills</div>
+      <div class="cap">履历与持证优先，稳健可信</div>
+    </div>
+    <div class="stack sci">
+      <div class="mod key"><span class="ord">01</span>教育背景 Education</div>
+      <div class="mod key"><span class="ord">02</span>研究方向 Research</div>
+      <div class="mod key"><span class="ord">03</span>论文/成果 Publications</div>
+      <div class="mod"><span class="ord">04</span>科研项目 Projects</div>
+      <div class="mod"><span class="ord">05</span>教学/技能 Teaching</div>
+      <div class="cap">学历与学术产出为核心</div>
+    </div>
+    <div class="stack bend">
+      <div class="mod key"><span class="ord">01</span>专业摘要 Summary</div>
+      <div class="mod key"><span class="ord">02</span>工作经历 Experience</div>
+      <div class="mod"><span class="ord">03</span>项目经验 Projects</div>
+      <div class="mod key"><span class="ord">04</span>资质证书 Certifications</div>
+      <div class="mod"><span class="ord">05</span>技能特长 Skills（业务理解/建模/需求管理分组）</div>
+      <div class="cap">摘要与履历前置，证书+建模背书</div>
+    </div>
+  </div>
+
+  <h2>关键维度差异</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>维度</th>
+        <th class="tech">互联网 / 科技</th>
+        <th class="fin">金融</th>
+        <th class="sci">科研 / 学术</th>
+        <th class="bend">B端 / 产品</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="dim">重点模块</td>
+        <td>项目经验（STAR + 量化）</td>
+        <td>工作经历 + 专业持证</td>
+        <td>论文发表 + 研究项目</td>
+        <td>专业摘要 + 工作经历（业务建模/价值链）+ 资质证书（PMP/NPDP）</td>
+      </tr>
+      <tr>
+        <td class="dim">量化风格</td>
+        <td>业务指标：<span class="tag tech">DAU</span><span class="tag tech">GMV</span><span class="tag tech">转化率</span><span class="tag tech">QPS</span></td>
+        <td>规模与合规：<span class="tag fin">管理规模</span><span class="tag fin">收益率</span><span class="tag fin">风控指标</span></td>
+        <td>学术影响：<span class="tag sci">影响因子</span><span class="tag sci">引用数</span><span class="tag sci">中稿会议</span></td>
+        <td>业务收益：<span class="tag bend">交付周期</span><span class="tag bend">协同效率</span><span class="tag bend">复用率</span><span class="tag bend">业务方数</span></td>
+      </tr>
+      <tr>
+        <td class="dim">关键词池</td>
+        <td>技术栈、架构、产品指标、迭代效率</td>
+        <td>合规、风控、审计、会计准则、CFA/CPA/FRM</td>
+        <td>领域术语、研究方法、期刊/会议名、基金课题</td>
+        <td>价值链定位、业务调研、多利益方、业务建模、核心流程、需求优先级、十三要素</td>
+      </tr>
+      <tr>
+        <td class="dim">证书/资质</td>
+        <td>次要（云认证、竞赛可加分）</td>
+        <td><b>核心</b>——CFA / CPA / FRM / 从业资格证需前置</td>
+        <td>次要（奖学金、荣誉、学会成员）</td>
+        <td>重要——PMP / NPDP / CSM 等 PM 持证作能力背书前置</td>
+      </tr>
+      <tr>
+        <td class="dim">语气基调</td>
+        <td>结果导向、简洁有力</td>
+        <td>严谨稳重、克制专业</td>
+        <td>客观详实、术语准确</td>
+        <td>务实克制、业务语言、价值可量化</td>
+      </tr>
+      <tr>
+        <td class="dim">页数策略</td>
+        <td>应届 1 页；3 年以上可 2 页</td>
+        <td>1–2 页，资深/管理岗 2 页</td>
+        <td>CV 不限页数，完整列全学术产出</td>
+        <td>1–2 页，资深/平台岗可 2 页</td>
+      </tr>
+      <tr>
+        <td class="dim">ATS 注意</td>
+        <td>单栏 + 精确技术关键词自然嵌入</td>
+        <td>单栏 + 准则/证书「全称 + 缩写」并列，避免漏检</td>
+        <td>企业岗仍需 ATS 安全；纯学术门户投递 ATS 影响弱</td>
+        <td>单栏 + 业务术语自然嵌入；「中台/赋能」辩证慎用，须配可量化载体</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <b>产品含义：</b>四套模板并非四份死文件，而是对同一「职业记忆」的不同渲染参数——<code>moduleOrder</code>（模块顺序）、<code>pageTarget</code>（页数目标）、<code>hints</code>（重点与关键词提示）。用户切换行业模板 = 换渲染视角，底层经验不重录。这也是 <b>LengthCompliance 阶段感知修正</b>的落点：篇幅合规对照 <code>Template.pageTarget</code> 判定，学术 CV 豁免，避免误扣合规的 2 页资深简历。B端模板的「专业摘要 + 工作经历 + 资质证书」组合，对应《决胜 B 端》提出的「价值链定位 / 业务建模 / 需求优先级」能力语言，已沉淀进定义书 §9 关键词池。
+  </div>
+
+  <footer>求职工作台产品包 · 行业模板对照图 · 生成于 2026-07-14 · 本地材料统一存放于「项目归档 / 简历工作室」</footer>
+</div>
+</body>
+</html>
