@@ -1,5 +1,10 @@
 # 求职工作台（Job-Workbench）
 
+![品牌](https://img.shields.io/badge/Builder_Roy-产品养成中-0055FF?style=flat-square&labelColor=1A1A1A)
+![语言](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square)
+![框架](https://img.shields.io/badge/Next.js_14-000000?style=flat-square)
+![状态](https://img.shields.io/badge/状态-代码完整_·_待部署-F7931E?style=flat-square&labelColor=666666)
+
 AI 原生的一站式简历制作 + 求职工作台。
 
 ## 仓库结构
